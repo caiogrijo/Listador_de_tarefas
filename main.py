@@ -32,6 +32,13 @@ tarefas = []
 # =====================================================================
 
 def adicionar_tarefa(titulo, prioridade="media"):
+    tarefa = {
+        "titulo": titulo,
+        "concluida": False,
+        "prioridade": prioridade
+    }
+    tarefas.append(tarefa)
+    print(f"Tarefa {titulo} adicionada")
     """
     Cria uma nova tarefa e adiciona à lista `tarefas`.
 
@@ -51,6 +58,16 @@ def adicionar_tarefa(titulo, prioridade="media"):
 
 
 def listar_tarefas():
+    if len(tarefas) == 0:
+        print("Não há tarefas cadastradas.")
+        return
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if itens['concluida'] == True:
+                status = "[X]"
+            else:
+                status = "[ ]"   
+                print(f"{index}. {status} {itens['titulo']} (prioridade: {itens['prioridade']})")
     """
     Exibe todas as tarefas cadastradas na lista `tarefas`.
 
@@ -75,6 +92,12 @@ def listar_tarefas():
 # =====================================================================
 
 def concluir_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+        print("Numero de tarefa invalido.")
+        return
+    else:
+        tarefas[indice - 1]["concluida"] = True
+        print(f"Tarefa {tarefas[indice - 1]['titulo']} concluída.")
     """
     Marca como concluída a tarefa na posição `indice` (começando em 1).
 
@@ -96,6 +119,7 @@ def concluir_tarefa(indice):
 
 
 def remover_tarefa(indice):
+    
     """
     Remove da lista a tarefa na posição `indice` (começando em 1).
 
