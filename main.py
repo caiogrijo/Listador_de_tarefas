@@ -96,21 +96,11 @@ def concluir_tarefa(indice):
         print("Numero de tarefa invalido.")
         return
     else:
-        tarefas[indice - 1]["concluida"] = True
-        print(f"Tarefa {tarefas[indice - 1]['titulo']} concluída.")
-    """
-    Marca como concluída a tarefa na posição `indice` (começando em 1).
-
-    Regras:
-        - Se `indice` for menor que 1 ou maior que o tamanho da lista,
-          exiba uma mensagem de erro ("Numero de tarefa invalido.") e
-          pare a função (return).
-        - Caso contrário, altere a chave "concluida" da tarefa para True
-          e exiba uma mensagem confirmando a conclusão.
-
-    Lembre-se: o índice exibido para o usuário começa em 1, mas listas em
-    Python começam em 0. Você vai precisar ajustar isso (indice - 1).
-    """
+        for index, itens in enumerate(tarefas, start=1):
+            if indice == index:
+                itens['concluida'] = True
+                print(f'Tarefa {index} concluida com sucesso!')
+    
     # TODO (Aula 2): valide o índice recebido
     # TODO (Aula 2): marque a tarefa como concluída
     # TODO (Aula 2): exiba uma mensagem de confirmação
@@ -119,7 +109,14 @@ def concluir_tarefa(indice):
 
 
 def remover_tarefa(indice):
-    
+    if indice < 1 or indice > len(tarefas):
+        print("Numero de tarefa invalido.")
+        return
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if indice == index:
+                tarefas.pop(indice - 1)
+
     """
     Remove da lista a tarefa na posição `indice` (começando em 1).
 
@@ -276,6 +273,10 @@ def main():
 
         elif opcao == "2":
             listar_tarefas()
+
+        elif opcao == "3":
+            print("Saindo do programa. Ate logo!")
+            break
 
         # TODO (Aula 1): implemente a opção de Sair (com break)
         # TODO (Aula 2): implemente as opções de concluir, remover e editar
